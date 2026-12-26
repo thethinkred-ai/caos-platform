@@ -1,0 +1,114 @@
+{
+  "v": 1,
+  "created": "2026-12-26",
+  "source": "https://thinkred.ru/project/dashboard.html",
+  "catalog_file": "thinkred-site/project/projects.json",
+  "owner_id": 2,
+  "note": "Субпроекты ThinkRed, импортированные в CAOS (projects.id 6–18) скриптом scripts/caos_seed_subprojects.py",
+  "projects": [
+    {
+      "id": 6,
+      "catalog_id": "course-logic",
+      "title": "Курс «Наука логики» Гегеля",
+      "status": "active",
+      "goal_id": 13,
+      "catalog_updated": "2026-12-22"
+    },
+    {
+      "id": 7,
+      "catalog_id": "course-capital",
+      "title": "Курс «Капитал» Маркса",
+      "status": "active",
+      "goal_id": null,
+      "catalog_updated": "2026-12-22"
+    },
+    {
+      "id": 8,
+      "catalog_id": "course-socialism",
+      "title": "Курс «От философии к научному социализму»",
+      "status": "planned",
+      "goal_id": null,
+      "catalog_updated": "2026-12-22"
+    },
+    {
+      "id": 9,
+      "catalog_id": "library",
+      "title": "Библиотека первоисточников",
+      "status": "active",
+      "goal_id": null,
+      "catalog_updated": "2026-12-22"
+    },
+    {
+      "id": 10,
+      "catalog_id": "blog",
+      "title": "Блог и аналитика",
+      "status": "active",
+      "goal_id": null,
+      "catalog_updated": "2026-12-22"
+    },
+    {
+      "id": 11,
+      "catalog_id": "events",
+      "title": "Лента конфликтов — мониторинг",
+      "status": "active",
+      "goal_id": 8,
+      "catalog_updated": "2026-12-22"
+    },
+    {
+      "id": 12,
+      "catalog_id": "cis",
+      "title": "СНГ: социально-экономическое положение",
+      "status": "active",
+      "goal_id": null,
+      "catalog_updated": "2026-12-22"
+    },
+    {
+      "id": 13,
+      "catalog_id": "caos",
+      "title": "CAOS — платформа целеполагания",
+      "status": "active",
+      "goal_id": 10,
+      "catalog_updated": "2026-12-22"
+    },
+    {
+      "id": 14,
+      "catalog_id": "kollektiv",
+      "title": "Kollektiv — хаб для персональных ИИ-агентов",
+      "status": "active",
+      "goal_id": null,
+      "catalog_updated": "2026-12-22"
+    },
+    {
+      "id": 15,
+      "catalog_id": "cooperation",
+      "title": "Карта взаимодействия с организациями",
+      "status": "active",
+      "goal_id": null,
+      "catalog_updated": "2026-12-22"
+    },
+    {
+      "id": 16,
+      "catalog_id": "assistant",
+      "title": "Методологический ассистент",
+      "status": "active",
+      "goal_id": null,
+      "catalog_updated": "2026-12-22"
+    },
+    {
+      "id": 17,
+      "catalog_id": "game",
+      "title": "Экономический симулятор",
+      "status": "active",
+      "goal_id": 9,
+      "catalog_updated": "2026-12-22"
+    },
+    {
+      "id": 18,
+      "catalog_id": "video",
+      "title": "Видео и YouTube",
+      "status": "planned",
+      "goal_id": null,
+      "catalog_updated": "2026-12-22"
+    }
+  ]
+}
