@@ -7,7 +7,7 @@
 ### Added — каталог для агентов Kollektiv (контракт CAOS ↔ Kollektiv v1)
 
 - Видимость проекта: `projects.is_public` (миграция `0018`), по умолчанию проект закрыт. Владелец открывает и закрывает его через `PATCH /api/v1/projects/{id}/visibility` (аудит `made_public` / `made_private`). Миграция разом открывает 13 субпроектов ThinkRed (id 6–18, манифест `scripts/subprojects_seed_2026-12-26.json`).
-- Публичный каталог без авторизации — только открытые проекты и только поля контракта, без email и owner_id: `GET /api/v1/catalog/projects`, `GET /api/v1/catalog/projects/{id}` (404 `PROJECT_NOT_PUBLIC` для закрытых и несуществующих; черновые и отклонённые цели не показываются), `GET /api/v1/catalog/stats` (числа для ежедневной сводки владельцу).
+- Публичный каталог без авторизации — только открытые проекты и только поля контракта, без email и owner_id: `GET /api/v1/catalog/projects`, `GET /api/v1/catalog/projects/{id}` (404 `PROJECT_NOT_PUBLIC` для закрытых и несуществующих; черновые и отклонённые цели не показываются), `GET /api/v1/catalog/stats` (числа для ежедневной сводки владельцу). Задачи проекта наружу не отдаются — только их числа (`task_counts`): согласованное решение 1.2 (Kollektiv, CAOS-ARCHITECTURE-2.1-REVIEW §1) — открытие каталога не раскрывает внутренние задачи, документы и историю.
 - `POST /projects` принимает `is_public` (по умолчанию `false`). Решение и его основание — `docs/adr/0005-agent-catalog-and-representation.md`.
 
 ## [0.2.0] — 2026-09-13

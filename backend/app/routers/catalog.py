@@ -79,7 +79,14 @@ def catalog_project(request: Request, project_id: int, db: Db) -> dict:
         # существование чужих закрытых проектов по разным ответам.
         raise DomainError(404, PROJECT_NOT_PUBLIC, "Project not found in the public catalog")
     goals = _linked_goals(db, project)
-    tasks = db.scalars(select(Task).where(Task.project_id == project.id).order_by(Task.id))
+    # Задачи наружу не отдаём — только числа: согласованное решение 1.2
+    # (Kollektiv, CAOS-ARCHITECTURE-2.1-REVIEW §1) — открытие каталога не
+    # раскрывает внутренние задачи, документы и историю.
+    total = db.scalar(select(func.count()).select_from(Task).where(Task.project_id == project.id)) or 0
+    done = db.scalar(
+        select(func.count()).select_from(Task)
+        .where(Task.project_id == project.id, Task.status == "done")
+    ) or 0
     return {
         "v": 1,
         "project": _project_public(project),
@@ -87,11 +94,7 @@ def catalog_project(request: Request, project_id: int, db: Db) -> dict:
             {"id": g.id, "title": g.title, "status": g.status, "deadline": g.deadline}
             for g in goals
         ],
-        "tasks": [
-            {"id": t.id, "title": t.title, "status": t.status, "deadline": t.deadline,
-             "assignee_id": t.assignee_id}
-            for t in tasks
-        ],
+        "task_counts": {"total": total, "open": total - done, "done": done},
     }
 
 

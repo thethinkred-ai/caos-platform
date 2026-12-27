@@ -16,7 +16,6 @@ from tests.conftest import TestingSessionLocal, register_and_login
 
 CONTRACT_PROJECT_FIELDS = {"id", "title", "description", "status", "goal_id", "created_at"}
 CONTRACT_GOAL_FIELDS = {"id", "title", "status", "deadline"}
-CONTRACT_TASK_FIELDS = {"id", "title", "status", "deadline", "assignee_id"}
 
 
 def anon() -> TestClient:
@@ -129,8 +128,9 @@ def test_catalog_detail_returns_decided_goals_and_tasks(client, outbox):
     assert [g["id"] for g in body["goals"]] == [decided]
     assert set(body["goals"][0]) == CONTRACT_GOAL_FIELDS
     assert body["goals"][0]["status"] == "proposed"
-    assert [t["title"] for t in body["tasks"]] == ["Первая задача", "Вторая задача"]
-    assert set(body["tasks"][0]) == CONTRACT_TASK_FIELDS
+    # решение 1.2: каталог не раскрывает внутренние задачи — только числа
+    assert body["task_counts"] == {"total": 2, "open": 2, "done": 0}
+    assert "Первая задача" not in str(body) and "assignee_id" not in str(body)
     assert "Черновик" not in str(body) and "Отклонённая" not in str(body)
 
 
