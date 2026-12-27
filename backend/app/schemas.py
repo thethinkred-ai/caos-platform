@@ -238,6 +238,8 @@ class ProjectCreate(BaseModel):
     title: str = Field(min_length=3, max_length=200)
     description: str = Field(min_length=1, max_length=5000)
     goal_id: int | None = None
+    # по умолчанию проект закрыт; открытый читает любой агент через /api/v1/catalog
+    is_public: bool = False
 
 
 class ProjectOut(ProjectCreate):
@@ -247,6 +249,10 @@ class ProjectOut(ProjectCreate):
     owner_id: int
     created_at: datetime
     knowledge_count: int = 0
+
+
+class ProjectVisibilityUpdate(BaseModel):
+    is_public: bool
 
 
 class TaskCreate(BaseModel):

@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, JSON, String, Text, UniqueConstraint, func
+from sqlalchemy import Boolean, DateTime, ForeignKey, JSON, String, Text, UniqueConstraint, false, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
@@ -466,6 +466,9 @@ class Project(Base):
     status: Mapped[str] = mapped_column(String(30), default="planned", index=True)
     goal_id: Mapped[int | None] = mapped_column(ForeignKey("goals.id"), nullable=True)
     owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    # закрыт по умолчанию: видят владелец и участники; открытый проект читает
+    # любой агент через /api/v1/catalog (контракт CAOS ↔ Kollektiv v1, §1)
+    is_public: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false(), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
     owner: Mapped[User] = relationship(back_populates="projects")

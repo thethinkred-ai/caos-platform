@@ -11,7 +11,7 @@ from .db import Base, engine
 from .errors import DomainError
 from .models import Feedback
 from .rate_limit import limiter
-from .routers import activities, ai, auth, challenges, export, resources, vk, yandex, commitments, competences, dashboard, delegations, entities, feedback, google, goal_graph, goal_lifecycle, goal_participation, knowledge, links, notifications, profile, results, search, stepik
+from .routers import activities, ai, auth, catalog, challenges, export, resources, vk, yandex, commitments, competences, dashboard, delegations, entities, feedback, google, goal_graph, goal_lifecycle, goal_participation, knowledge, links, notifications, profile, results, search, stepik
 
 settings = get_settings()
 
@@ -117,3 +117,4 @@ app.include_router(yandex.router, prefix="/api/v1", tags=["yandex"])
 app.include_router(google.router, prefix="/api/v1", tags=["google"])
 app.include_router(profile.router, prefix="/api/v1", tags=["profile"])
 app.include_router(feedback.router, prefix="/api/v1", tags=["feedback"])
+app.include_router(catalog.router, prefix="/api/v1", tags=["catalog"])

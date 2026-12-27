@@ -11,7 +11,7 @@ from ..db import get_db
 from ..deps import current_user
 from ..models import AuditEvent, Commitment, Decision, DecisionEvent, Goal, KnowledgeItem, Notification, Problem, ProblemVersion, Project, ProjectGoal, ProjectMember, ProposalVersion, Task, Team, TeamMember, User, UserProfile, Vote
 from ..ru import DECISION_EVENT, PROJECT_STATUS, ru
-from ..schemas import AuditEventOut, DecisionCreate, DecisionEventCreate, DecisionEventOut, DecisionOut, GoalCreate, GoalOut, GoalUpdate, MemberCreate, MemberOut, ProblemCreate, ProblemOut, ProblemQualify, ProblemUpdate, ProblemVersionOut, ProjectCreate, ProjectMemberOut, ProjectOut, ProjectStatusUpdate, TaskAssign, TaskCreate, TaskOut, TeamCreate, TeamOut, ProposalVersionOut, VoteCreate, VoteOut, VoteSummary
+from ..schemas import AuditEventOut, DecisionCreate, DecisionEventCreate, DecisionEventOut, DecisionOut, GoalCreate, GoalOut, GoalUpdate, MemberCreate, MemberOut, ProblemCreate, ProblemOut, ProblemQualify, ProblemUpdate, ProblemVersionOut, ProjectCreate, ProjectMemberOut, ProjectOut, ProjectStatusUpdate, ProjectVisibilityUpdate, TaskAssign, TaskCreate, TaskOut, TeamCreate, TeamOut, ProposalVersionOut, VoteCreate, VoteOut, VoteSummary
 
 router = APIRouter()
 Db = Annotated[Session, Depends(get_db)]
@@ -272,6 +272,29 @@ def update_project_status(project_id: int, payload: ProjectStatusUpdate, db: Db,
     project.status = payload.status
     db.add(AuditEvent(actor_id=user.id, entity_type="project", entity_id=project_id, action=payload.status, detail=project.title))
     db.add(Notification(user_id=user.id, entity_type="project", entity_id=project_id, message=f"Проект «{project.title}» — {ru(PROJECT_STATUS, payload.status)}"))
+    db.commit()
+    db.refresh(project)
+    return project
+
+
+@router.patch("/projects/{project_id}/visibility", response_model=ProjectOut)
+def update_project_visibility(project_id: int, payload: ProjectVisibilityUpdate, db: Db, user: CurrentUser) -> Project:
+    """Открыть проект для каталога или закрыть его. Только владелец.
+
+    Открытый проект без входа читает любой агент Kollektiv (/api/v1/catalog):
+    название, описание, статус и решённые цели. Поэтому открывает владелец —
+    осознанно, и в любой момент может закрыть.
+    """
+    project = db.get(Project, project_id)
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    if project.owner_id != user.id:
+        raise HTTPException(status_code=403, detail="Only the project owner can change visibility")
+    project.is_public = payload.is_public
+    db.add(AuditEvent(
+        actor_id=user.id, entity_type="project", entity_id=project_id,
+        action="made_public" if payload.is_public else "made_private", detail=project.title,
+    ))
     db.commit()
     db.refresh(project)
     return project
